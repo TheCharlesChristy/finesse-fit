@@ -52,7 +52,7 @@ export default function Settings({
 
   return (
     <>
-      <PageHeader eyebrow="Finesse Fit" title="Settings" subtitle="Appearance, profile, units, backup and reset." />
+      <PageHeader title="Settings" subtitle="Appearance, profile, units, backup and reset." />
       <Tabs label="Settings sections" tabs={TABS} value={tab} onChange={setTab} />
 
       {tab === 'appearance' && (

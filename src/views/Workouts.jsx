@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Copy, Dumbbell, Footprints, ListChecks, MapPinned, Pencil, Play, Plus, Repeat, Trash2, Trophy, X } from 'lucide-react';
+import { ChevronDown, Copy, Dumbbell, Footprints, ListChecks, MapPinned, Pencil, Play, Plus, Repeat, Trash2, Trophy, X } from 'lucide-react';
 import { Banner, CardTitle, EmptyState, OverflowMenu, SearchInput } from '../components/ui.jsx';
 import { EXERCISE_CATEGORIES, EXERCISE_EQUIPMENT, categoryForExercise, categoryLabel } from '../data/exercise-library/index.js';
 import { fmtClock, fmtDistance, fmtPace, paceOf, previewPath, samplePath } from '../geo.js';
@@ -211,8 +211,12 @@ export default function Workouts({
           )}
         </section>
 
-        <section className="card panel stack">
-          <CardTitle icon={Dumbbell} action={<span className="title-meta">{library.length} exercises</span>}>Exercise library</CardTitle>
+        <details className="card panel disclosure">
+          <summary>
+            <span className="card-title"><Dumbbell size={16} aria-hidden="true" /> Exercise library <span className="title-meta">{library.length}</span></span>
+            <ChevronDown size={18} className="disclosure-chevron" aria-hidden="true" />
+          </summary>
+          <div className="stack disclosure-body">
           <div className="exercise-library-toolbar">
             <div className="exercise-library-search-row">
               <div className="exercise-library-search">
@@ -256,7 +260,8 @@ export default function Workouts({
             Show more <span className="muted">({filteredLibrary.length - visibleLibrary.length} remaining)</span>
           </button>}
             {visibleLibrary.length > 0 && <span className="muted list-note">Showing {visibleLibrary.length} of {filteredLibrary.length} matches.</span>}
-        </section>
+          </div>
+        </details>
       </div>
     </div>
     </>

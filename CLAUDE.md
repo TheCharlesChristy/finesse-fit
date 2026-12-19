@@ -264,9 +264,15 @@ The short version:
 - A `.card` inside another `.card` or a dialog becomes a flat inset section
   automatically — don't stack shadows.
 - Do not add new CSS files — `index.css` is the whole stylesheet.
-- Fonts: **DM Serif Display** for page and dialog titles (`.font-display`),
-  **DM Sans** for everything else, **JetBrains Mono** for numbers read in columns
-  (`.metric`, `.hero-num`, `.font-mono`). All self-hosted via `@fontsource`.
+- Fonts: **DM Sans** only, with tabular numerals for numbers read in columns
+  (`.metric`, `.hero-num`). `.font-display` and `.font-mono` remain as aliases
+  of it. Self-hosted via `@fontsource`.
+- The look is "quiet": hairline `.list-row` lists, underline tabs, a flat
+  sidebar rail, a docked mobile tab bar, sentence-case labels, default theme
+  mode `system`. Appearance settings are Light/Dark/Auto plus accent swatches,
+  with the rest in a "More ways to make it yours" disclosure. To show less on a
+  screen, use `<details className="card panel disclosure">` (Today's
+  micronutrients and Training's exercise library do) rather than adding a tab.
 
 ### Appearance
 

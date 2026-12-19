@@ -50,7 +50,7 @@ export default function Training({
 
   return (
     <>
-      <PageHeader eyebrow="Training" title={active.label} subtitle={active.subtitle}>
+      <PageHeader title={active.label} subtitle={active.subtitle}>
         {active.id === 'workouts' && (
           <button className="btn-secondary" type="button" onClick={onAddWorkout}>
             <History size={18} aria-hidden="true" /> Log past workout
