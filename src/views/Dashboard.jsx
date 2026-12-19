@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Apple, Barcode, Bot, BookmarkPlus, CalendarCheck, CopyPlus, Download, Droplets, Dumbbell, Plus, Scale, ShieldAlert, Sparkles, Target, X } from 'lucide-react';
+import { Apple, Barcode, Bot, ChevronDown, BookmarkPlus, CalendarCheck, CopyPlus, Download, Droplets, Dumbbell, Plus, Scale, ShieldAlert, Sparkles, Target, X } from 'lucide-react';
 import { AiContextModal } from '../components/Modals.jsx';
-import { CardTitle, EmptyState, IconButton, PageHeader } from '../components/ui.jsx';
+import { CardTitle, EmptyState, IconButton, OverflowMenu, PageHeader } from '../components/ui.jsx';
 import StatRing from '../components/StatRing.jsx';
 import WeekReview from '../components/WeekReview.jsx';
 import { MUSCLES } from '../data/exercises.js';
@@ -116,24 +116,28 @@ function MicronutrientTracker({ totals, hasData, onAddFood }) {
   ));
 
   return (
-    <section className="card panel stack">
-      <CardTitle icon={Sparkles} action={<button className="btn-ghost" type="button" onClick={onAddFood}><Plus size={16} /> Log food</button>}>
-        Micronutrients
-      </CardTitle>
-      <span className="muted">
-        Daily intake · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169" target="_blank" rel="noreferrer">EU adult label references</a>
-      </span>
-      {groups(MICRONUTRIENTS.filter(({ featured }) => featured))}
-      <details className="stack" style={{ gap: 'var(--gap-sm)' }}>
-        <summary className="meal-heading">More vitamins and minerals ({MICRONUTRIENTS.filter(({ featured }) => !featured).length})</summary>
-        {groups(MICRONUTRIENTS.filter(({ featured }) => !featured))}
-      </details>
-      <span className="muted">
-        {hasData
-          ? 'Only values supplied with food data are counted; missing amounts are unknown, not zero.'
-          : 'Add micronutrient values to foods when available. These general references are not personalised targets.'}
-      </span>
-    </section>
+    <details className="card panel disclosure">
+      <summary>
+        <span className="card-title">Micronutrients</span>
+        <ChevronDown size={18} className="disclosure-chevron" aria-hidden="true" />
+      </summary>
+      <div className="stack disclosure-body">
+        <span className="muted">
+          Daily intake · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169" target="_blank" rel="noreferrer">EU adult label references</a>
+        </span>
+        {groups(MICRONUTRIENTS.filter(({ featured }) => featured))}
+        <details className="stack" style={{ gap: 'var(--gap-sm)' }}>
+          <summary className="meal-heading">More vitamins and minerals ({MICRONUTRIENTS.filter(({ featured }) => !featured).length})</summary>
+          {groups(MICRONUTRIENTS.filter(({ featured }) => !featured))}
+        </details>
+        <span className="muted">
+          {hasData
+            ? 'Only values supplied with food data are counted; missing amounts are unknown, not zero.'
+            : 'Add micronutrient values to foods when available. These general references are not personalised targets.'}
+        </span>
+        <div><button className="btn-secondary btn-sm" type="button" onClick={onAddFood}><Plus size={14} aria-hidden="true" /> Log food</button></div>
+      </div>
+    </details>
   );
 }
 
@@ -172,7 +176,7 @@ export default function Dashboard({ profile, foodLogs, dailyTotals, workouts, mu
   return (
     <main className="page">
       <PageHeader title="Today" subtitle={fmtDate(today, 'EEEE d MMMM')}>
-        <button className="btn-secondary" type="button" onClick={() => setAiContextOpen(true)}><Bot size={18} /> AI context</button>
+        <OverflowMenu label="More" items={[{ label: 'Copy an AI context summary', icon: <Bot size={16} aria-hidden="true" />, onSelect: () => setAiContextOpen(true) }]} />
         <button className="btn-secondary" type="button" onClick={onScan}><Barcode size={18} /> Scan</button>
         <button className="btn-primary" type="button" onClick={() => onSetView('logFood')}><Plus size={18} /> Log food</button>
       </PageHeader>
@@ -269,11 +273,6 @@ export default function Dashboard({ profile, foodLogs, dailyTotals, workouts, mu
             onEditGoal={onEditWaterGoal}
             onDelete={onDeleteWater}
           />
-          <MicronutrientTracker
-            totals={totals}
-            hasData={MICRONUTRIENTS.some(({ key }) => Number(totals.micronutrientCounts?.[key]) > 0 || Number(totals[key]) > 0)}
-            onAddFood={() => onSetView('logFood')}
-          />
           <section className="card panel stack">
             <CardTitle icon={Dumbbell} action={<button className="btn-ghost" type="button" onClick={onAddWorkout}><Plus size={16} /> Log</button>}>This week</CardTitle>
             <div className="stat-grid tight">
@@ -340,6 +339,12 @@ export default function Dashboard({ profile, foodLogs, dailyTotals, workouts, mu
               </div>
             ) : <EmptyState title="No weigh-ins yet">Log your bodyweight from Progress to see a trend.</EmptyState>}
           </section>
+
+          <MicronutrientTracker
+            totals={totals}
+            hasData={MICRONUTRIENTS.some(({ key }) => Number(totals.micronutrientCounts?.[key]) > 0 || Number(totals[key]) > 0)}
+            onAddFood={() => onSetView('logFood')}
+          />
         </div>
       </div>
 

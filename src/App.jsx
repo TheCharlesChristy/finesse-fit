@@ -576,7 +576,6 @@ export default function App() {
       onNavigate={setView}
       brand="Finesse"
       brandTag="FIT"
-      brandSub="Training & nutrition"
       sidebarFoot={<><span>Everything stays on this device.</span><span>Works offline.</span></>}
     >
       <main className="page">

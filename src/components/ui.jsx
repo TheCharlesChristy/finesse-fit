@@ -175,11 +175,10 @@ export function CardTitle({ icon: Icon, children, action, as = 'h2' }) {
   );
 }
 
-export function PageHeader({ eyebrow, title, subtitle, children }) {
+export function PageHeader({ title, subtitle, children }) {
   return (
     <header className="page-head">
       <div className="page-head-main">
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h1 className="page-title">{title}</h1>
         {subtitle && <p className="page-subtitle">{subtitle}</p>}
       </div>
